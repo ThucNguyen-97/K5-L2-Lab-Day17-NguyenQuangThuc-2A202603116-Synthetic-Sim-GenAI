@@ -1,7 +1,51 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
-- Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
-- Lỗi thường gặp ở ảnh AI:
-- So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+## Công cụ và dữ liệu
+
+- Model / công cụ: công cụ tạo ảnh nội bộ tương đương Gemini; ảnh được sinh dạng contact sheet 2x2 rồi cắt thành 20 ảnh dashcam riêng.
+- Số ảnh sinh ban đầu: 5 contact sheet, tương đương 20 panel ảnh.
+- Số ảnh giữ lại: 20 ảnh, gồm 4 ảnh cho mỗi nhóm G1–G5.
+- Kích thước ảnh sau khi cắt: 960×540 px.
+- Box: dùng YOLO11n để đề xuất box ban đầu, sau đó lưu theo taxonomy `person`, `car`, `bus` trong `ai_images/boxes.xml`. Các box cần được rà lại thủ công trước khi nộp chính thức.
+
+## Prompt đã dùng
+
+### G1 — Người trẻ xuất hiện từ sau xe buýt đang đỗ
+
+`Photorealistic 2x2 contact sheet, four distinct separate 16:9 dashcam photographs for a road-safety dataset. Vietnamese residential street in daytime, parked city bus, a young pedestrian emerging from behind the bus, cars visible naturally. Realistic dashboard-camera perspective, varied positions and distances, anatomically correct people and vehicles, no text, no labels, no borders, no watermark.`
+
+### G2 — Đêm mưa, người băng qua đường
+
+`Photorealistic 2x2 contact sheet, four distinct separate 16:9 dashcam photographs for a road-safety dataset. Hanoi street at night in heavy rain, wet road reflections, adult pedestrians crossing, city bus and cars, realistic dashboard-camera perspective, varied positions and distances, no text, no labels, no borders, no watermark.`
+
+### G3 — Ngõ hẹp ban ngày
+
+`Photorealistic 2x2 contact sheet, four distinct separate 16:9 dashcam photographs for a road-safety dataset. Narrow Vietnamese alley in daytime, parked cars, several adult pedestrians walking, realistic dashboard-camera perspective, varied compositions, no text, no labels, no borders, no watermark.`
+
+### G4 — Sương mù hoặc ngược sáng
+
+`Photorealistic 2x2 contact sheet, four distinct separate 16:9 dashcam photographs for a road-safety dataset. Vietnamese road in dense fog or strong backlight, bus and cars ahead, adult pedestrian on roadside, realistic dashboard-camera perspective, varied visibility, no text, no labels, no borders, no watermark.`
+
+### G5 — Giờ tan tầm đông đúc
+
+`Photorealistic 2x2 contact sheet, four distinct separate 16:9 dashcam photographs for a road-safety dataset. Crowded Vietnamese city street at rush hour, buses, cars, adult pedestrians, realistic dashboard-camera perspective, varied positions and traffic density, no text, no labels, no borders, no watermark.`
+
+## Kiểm tra theo nhóm
+
+| Nhóm | Ảnh | Đặc điểm chính | Lỗi/nhận xét |
+|---|---:|---|---|
+| G1 | 4 | Bus đỗ bên phải, người trẻ bước ra, car ở nền | Bù ca person bị bus che; rà box person ở mép bus. |
+| G2 | 4 | Đêm mưa, phản xạ đèn và người qua đường | Có chói sáng; rà box person nhỏ và car bị mưa che. |
+| G3 | 4 | Ngõ hẹp, xe đỗ, nhiều người | Bù bối cảnh mà CARLA thiếu; rà box chồng lấn. |
+| G4 | 4 | Sương mù/ngược sáng, bus và car xa | Ca visibility thấp; không mở rộng box ra vùng sương. |
+| G5 | 4 | Giao thông đông, nhiều bus/car/person | Bù mật độ và tương tác nhiều lớp; rà box nhỏ/chồng lấn. |
+
+## Lỗi thường gặp và cách xử lý
+
+- Vật thể ở xa hoặc bị sương/mưa che có box nhỏ; kiểm tra thủ công và bỏ vật dưới khoảng 20×20 px nếu không đủ rõ.
+- YOLO có thể nhầm người/xe ở vùng phản xạ hoặc chồng lấn; chạy `python scripts/label_ai.py --resume ai_images/boxes.xml` để rà lại.
+- Không gán nhãn xe máy/xe đạp; chỉ giữ `person`, `car`, `bus`.
+
+## So với CARLA
+
+Ảnh AI đa dạng hơn về bối cảnh Việt Nam, sương mù, giao lộ, mật độ xe và góc nhìn dashcam; G2 có mưa và phản xạ đèn rõ hơn lô CARLA. Nhược điểm là không có ground truth mô phỏng, một số hình người/xe có thể sai chi tiết, box cần kiểm tra thủ công và phân phối không hoàn toàn đồng nhất với Town03. Ảnh AI dùng để bù ca thiếu, không thay thế toàn bộ dữ liệu CARLA.
