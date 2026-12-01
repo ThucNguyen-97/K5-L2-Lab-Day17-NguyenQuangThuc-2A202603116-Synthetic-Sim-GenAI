@@ -35,6 +35,8 @@
       <select id="picker" aria-label="Chọn ảnh"></select>
       <span id="counter"></span>
       <button class="secondary" id="scenarioBtn">Xem kịch bản S-01</button>
+      <button id="save">Lưu tiến độ review</button>
+      <span id="saveStatus" class="hint" aria-live="polite"></span>
       <button class="secondary" id="clear">Xóa ghi chú ảnh này</button>
       <button class="secondary" id="export">Xuất ghi chú JSON</button>
     </div>
@@ -91,11 +93,12 @@
     let index = 0;
     const $ = id => document.getElementById(id);
     images.forEach((name, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${String(i + 1).padStart(2, '0')} — ${name}`; $('picker').appendChild(o); });
-    function save() { state[images[index]] = { status: $('status').value, scenario: $('scenario').value, labels: $('labels').value, improve: $('improve').value }; localStorage.setItem(key, JSON.stringify(state)); }
+    function save(showMessage = false) { state[images[index]] = { status: $('status').value, scenario: $('scenario').value, labels: $('labels').value, improve: $('improve').value }; localStorage.setItem(key, JSON.stringify(state)); if (showMessage) { $('saveStatus').textContent = `Đã lưu ${new Date().toLocaleTimeString('vi-VN')}`; setTimeout(() => $('saveStatus').textContent = '', 2500); } }
     function load() { const name = images[index], item = state[name] || {}; $('picker').value = index; $('counter').textContent = `${index + 1} / ${images.length} — ${name}`; $('original').src = `images/${name}`; $('overlay').src = `overlays/${name}`; $('status').value = item.status || 'dat'; $('scenario').value = item.scenario || ''; $('labels').value = item.labels || ''; $('improve').value = item.improve || ''; }
     function move(step) { save(); index = (index + step + images.length) % images.length; load(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     $('prev').onclick = () => move(-1); $('next').onclick = () => move(1); $('picker').onchange = e => { save(); index = Number(e.target.value); load(); };
     $('scenarioBtn').onclick = () => { $('scenarioPanel').hidden = !$('scenarioPanel').hidden; };
+    $('save').onclick = () => save(true);
     ['status','scenario','labels','improve'].forEach(id => $(id).addEventListener('input', save));
     $('clear').onclick = () => { delete state[images[index]]; localStorage.setItem(key, JSON.stringify(state)); load(); };
     $('export').onclick = () => { save(); const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'carla_review_notes.json'; a.click(); URL.revokeObjectURL(a.href); };
