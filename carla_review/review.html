@@ -49,7 +49,6 @@
       <button class="secondary" id="scenarioBtn">Xem kịch bản S-01</button>
       <button id="save">Lưu tiến độ review</button>
       <span id="saveStatus" class="hint" aria-live="polite"></span>
-      <button class="secondary" id="export">Xuất ghi chú JSON</button>
     </div>
   </header>
 
@@ -96,7 +95,6 @@
     function save(showMessage = false) { persist(showMessage); }
     $('scenarioBtn').onclick = () => { $('scenarioPanel').hidden = !$('scenarioPanel').hidden; };
     $('save').onclick = () => save(true);
-    $('export').onclick = () => { save(); const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'carla_review_notes.json'; a.click(); URL.revokeObjectURL(a.href); };
     renderTable();
   </script>
 </body>
