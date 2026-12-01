@@ -28,6 +28,11 @@
     td.quick-cell { min-width: 150px; }
     td.row-title { min-width: 155px; font-weight: 700; color: #bfdbfe; }
     td textarea { width: 100%; min-width: 155px; min-height: 74px; box-sizing: border-box; }
+    .review-block { margin-bottom: 18px; }
+    .review-block th { position: static; }
+    .review-block th:first-child { width: 180px; }
+    .review-block .image-value { color: #bfdbfe; font-weight: 700; }
+    .review-block .row-title { width: 180px; }
     label { display: grid; gap: 5px; font-weight: 600; }
     textarea { min-height: 100px; resize: vertical; }
     .wide { grid-column: 1 / -1; }
@@ -76,13 +81,7 @@
       <figure><figcaption>Overlay nhãn</figcaption><img id="overlay" alt="Overlay nhãn CARLA"></figure>
     </section>
     <section class="table-wrap">
-      <table id="reviewTable">
-        <thead>
-          <tr><th rowspan="2">Tên ảnh</th><th rowspan="2">Đánh giá nhanh</th><th rowspan="2">Nội dung review</th><th colspan="4">Đối chiếu S-01</th></tr>
-          <tr><th>Thời tiết</th><th>Xe buýt</th><th>Người đi bộ</th><th>Xe khác</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+      <div id="reviewBlocks"></div>
     </section>
   </main>
 
@@ -102,7 +101,7 @@
     const statusOptions = [['dat','Đạt phần lớn S-01'],['mot_phan','Đạt một phần'],['chua_dat','Chưa đạt S-01'],['hard_case','Hard case / visibility thấp']];
     images.forEach((name, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${String(i + 1).padStart(2, '0')} — ${name}`; $('picker').appendChild(o); });
     function ensureItem(name) { if (!state[name]) state[name] = { status: 'dat', cells: {} }; if (!state[name].cells) state[name].cells = {}; rowTypes.forEach(row => { if (!state[name].cells[row]) state[name].cells[row] = {}; categories.forEach(cat => { if (state[name].cells[row][cat] === undefined) state[name].cells[row][cat] = ''; }); }); return state[name]; }
-    function renderTable() { const tbody = $('reviewTable').querySelector('tbody'); tbody.innerHTML = ''; images.forEach((name, i) => { const item = ensureItem(name); rowTypes.forEach((row, ri) => { const tr = document.createElement('tr'); if (ri === 0) { const image = document.createElement('td'); image.className = 'image-cell'; image.rowSpan = 3; image.textContent = name; image.onclick = () => { index = i; load(); window.scrollTo({ top: 0, behavior: 'smooth' }); }; tr.appendChild(image); const quick = document.createElement('td'); quick.className = 'quick-cell'; quick.rowSpan = 3; const select = document.createElement('select'); select.dataset.name = name; statusOptions.forEach(([value,label]) => { const opt = document.createElement('option'); opt.value = value; opt.textContent = label; select.appendChild(opt); }); select.value = item.status; select.onchange = () => { item.status = select.value; persist(); }; quick.appendChild(select); tr.appendChild(quick); } const title = document.createElement('td'); title.className = 'row-title'; title.textContent = row; tr.appendChild(title); categories.forEach(cat => { const td = document.createElement('td'); const area = document.createElement('textarea'); area.value = item.cells[row][cat]; area.placeholder = `Nhập ${categoryLabels[cat].toLowerCase()}...`; area.dataset.name = name; area.dataset.row = row; area.dataset.cat = cat; area.oninput = () => { item.cells[row][cat] = area.value; persist(); }; td.appendChild(area); tr.appendChild(td); }); tbody.appendChild(tr); }); }); }
+    function renderTable() { const container = $('reviewBlocks'); container.innerHTML = ''; images.forEach((name, i) => { const item = ensureItem(name); const table = document.createElement('table'); table.className = 'review-block'; const top = document.createElement('tr'); top.innerHTML = `<th>Tên ảnh</th><td class="image-value" colspan="2">${name}</td><th>Đánh giá nhanh</th>`; const quickCell = document.createElement('td'); const select = document.createElement('select'); statusOptions.forEach(([value,label]) => { const opt = document.createElement('option'); opt.value = value; opt.textContent = label; select.appendChild(opt); }); select.value = item.status; select.onchange = () => { item.status = select.value; persist(); }; quickCell.appendChild(select); top.appendChild(quickCell); table.appendChild(top); const headings = document.createElement('tr'); headings.innerHTML = '<th></th><th>Thời tiết</th><th>Xe buýt</th><th>Người đi bộ</th><th>Xe khác</th>'; table.appendChild(headings); rowTypes.forEach(row => { const tr = document.createElement('tr'); const title = document.createElement('th'); title.className = 'row-title'; title.textContent = row; tr.appendChild(title); categories.forEach(cat => { const td = document.createElement('td'); const area = document.createElement('textarea'); area.value = item.cells[row][cat]; area.placeholder = `Nhập ${categoryLabels[cat].toLowerCase()}...`; area.oninput = () => { item.cells[row][cat] = area.value; persist(); }; td.appendChild(area); tr.appendChild(td); }); table.appendChild(tr); }); container.appendChild(table); }); }
     function persist(showMessage = false) { localStorage.setItem(key, JSON.stringify(state)); if (showMessage) { $('saveStatus').textContent = `Đã lưu ${new Date().toLocaleTimeString('vi-VN')}`; setTimeout(() => $('saveStatus').textContent = '', 2500); } }
     function save(showMessage = false) { persist(showMessage); }
     function load() { ensureItem(images[index]); $('picker').value = index; $('counter').textContent = `${index + 1} / ${images.length} — ${images[index]}`; $('original').src = `images/${images[index]}`; $('overlay').src = `overlays/${images[index]}`; }
