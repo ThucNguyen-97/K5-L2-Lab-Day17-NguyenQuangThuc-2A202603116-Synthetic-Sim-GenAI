@@ -8,7 +8,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 0043cbf5.png](../labels_carla/overlay/0043cbf5.png)
 
-- Hien trang: Bus nam ngang gan nhu chiem het trung tam; person lo ro phia truoc. Duong phan xa uot nhung hat mua khong thay ro. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus nam ngang gan nhu chiem het trung tam; person lo ro phia truoc. Duong phan xa uot nhung hat mua khong thay ro. Doi chieu S-01: dat bus gan nhu ngang duong va person o truoc bus; chua the hien ro mua 42, mat do xe va hanh dong person bang ngang.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Them frame bus chech 20-30 do va cho person lo 30-70% de co occlusion trung gian.
 
@@ -18,7 +18,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 097fbf54.png](../labels_carla/overlay/097fbf54.png)
 
-- Hien trang: Bus nam ngang, person o mep phai; nen tuong va den ro hon dau hieu mua. Bo cuc van dung S-01. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus nam ngang, person o mep phai; nen tuong va den ro hon dau hieu mua. Doi chieu S-01: dat bus gan nhu ngang duong va person o vung truoc xe; chua dat ro yeu cau mua dem va xe con trong FOV.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Tang xac suat car vao FOV va tao car o 3 muc gan/vua/xa, toi thieu khoang 20x20 px.
 
@@ -28,7 +28,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 1351ff43.png](../labels_carla/overlay/1351ff43.png)
 
-- Hien trang: Bus, person va vach duong ro; mat duong hoi uot nhung thieu mua lon truc tiep. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus, person va vach duong ro; mat duong hoi uot nhung thieu mua lon truc tiep. Doi chieu S-01: dat quan he bus-person va anh chieu toi; chua dat ro muc mua 42 va hieu ung mua tren camera.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Tang rain intensity, them giot nuoc tren kinh va phan xa den pha de xac thuc dem mua.
 
@@ -38,7 +38,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 1ec8b76a.png](../labels_carla/overlay/1ec8b76a.png)
 
-- Hien trang: Bus o giua, person gan than xe va co car nen; canh co chieu sau hon nhung traffic thua. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus o giua, person gan than xe va co car nen; canh co chieu sau hon nhung traffic thua. Doi chieu S-01: dat bus che tam nhin va co car phu; chua dat mat do giao thong cao va person bang ngang ro.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 1, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Them nhieu nguoi, nguoi cam o va cac huong person cat ngang trai-phai.
 
@@ -48,7 +48,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 2b359456.png](../labels_carla/overlay/2b359456.png)
 
-- Hien trang: Bus chan duong cong, person o ben trai; cay va nen toi tao ca kho low-light. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus chan duong cong, person o ben trai; cay va nen toi tao ca kho low-light. Doi chieu S-01: dat ca kho va bus che mot phan tam nhin; chua the hien ro person cat ngang va mua dang roi.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 1, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung. Co 1 box visibility thap/rat nho, nen giu nhu mau kho nhung khong dung lam positive manh.
 - Can cai thien kich ban: Them pha den do, xe dung noi duoi va tuong tac person-vehicle tai vach qua duong.
 
@@ -58,7 +58,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 316d1bd3.png](../labels_carla/overlay/316d1bd3.png)
 
-- Hien trang: Bus gan tuong/cot, person truoc xe; vung bong toi lon va tuong phan khong deu. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus gan tuong/cot, person truoc xe; vung bong toi lon va tuong phan khong deu. Doi chieu S-01: dat dieu kien chieu toi va bus gan 10-12 m; chua xac nhan duoc person bi che sau bus va mat do xe yeu.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Randomize exposure, khoang cach bus 10/12 m va vi tri person theo chieu sau.
 
@@ -68,7 +68,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 3c3a5540.png](../labels_carla/overlay/3c3a5540.png)
 
-- Hien trang: Bus truoc vach qua duong, person o phia phai; day la frame gan giao lo nhat. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus truoc vach qua duong, person o phia phai; day la frame gan giao lo nhat. Doi chieu S-01: dat boi canh person truoc bus tai vach qua duong; chua dat tinh huong person bang ngang va giao thong dong.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 2, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung. Co 1 box visibility thap/rat nho, nen giu nhu mau kho nhung khong dung lam positive manh.
 - Can cai thien kich ban: Tao frame car dang vuot bus hoac di nguoc chieu de co quan he nguy hiem ro hon.
 
@@ -78,7 +78,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 40394169.png](../labels_carla/overlay/40394169.png)
 
-- Hien trang: Bus trong khu vuc co mai, person truoc xe; anh vang phan xa manh va canh hep. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus trong khu vuc co mai, person truoc xe; anh vang phan xa manh va canh hep. Doi chieu S-01: dat bus-person nhung bi gioi han tam nhin; chua dat canh ngoai troi mua voi giot nuoc va phan xa den pha.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 1, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung. Co 1 box visibility thap/rat nho, nen giu nhu mau kho nhung khong dung lam positive manh.
 - Can cai thien kich ban: Tach nhom ham/duoi mai hoac bo sung frame ngoai troi mua de khong tron phan phoi.
 
@@ -88,7 +88,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 4cdef839.png](../labels_carla/overlay/4cdef839.png)
 
-- Hien trang: Bus giua pho, person phia truoc; mat duong sang nhung it car nhin thay. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus giua pho, person phia truoc; mat duong sang nhung it car nhin thay. Doi chieu S-01: dat bus gan nhu ngang duong va person truoc xe; chua dat yeu cau co xe con phia truoc va xe chay tu do.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Them xe con co box ro, tranh actor bi che hoan toan trong phan lon frame.
 
@@ -98,7 +98,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 506e3c94.png](../labels_carla/overlay/506e3c94.png)
 
-- Hien trang: Bus trung tam, person phia phai va co person xa; canh co chieu sau nhung van lap motif. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus trung tam, person phia phai va co person xa; canh co chieu sau nhung van lap motif. Doi chieu S-01: dat bus-person va co them actor xa; chua dat su da dang ve vi tri, muc che khuat va mat do giao thong.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Them frame person vua lo khoi bus, person bi che mot phan va bus khong luon nam vuong ngang.
 
@@ -108,7 +108,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 5b7d2bfe.png](../labels_carla/overlay/5b7d2bfe.png)
 
-- Hien trang: Bus nam ngang gan nhu chiem het trung tam; person lo ro phia truoc. Duong phan xa uot nhung hat mua khong thay ro. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus nam ngang gan nhu chiem het trung tam; person lo ro phia truoc. Duong phan xa uot nhung hat mua khong thay ro. Doi chieu S-01: dat bus gan nhu ngang duong va person o truoc bus; chua the hien ro mua 42, mat do xe va hanh dong person bang ngang.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Them frame bus chech 20-30 do va cho person lo 30-70% de co occlusion trung gian.
 
@@ -118,7 +118,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 6274601d.png](../labels_carla/overlay/6274601d.png)
 
-- Hien trang: Bus nam ngang, person o mep phai; nen tuong va den ro hon dau hieu mua. Bo cuc van dung S-01. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus nam ngang, person o mep phai; nen tuong va den ro hon dau hieu mua. Doi chieu S-01: dat bus gan nhu ngang duong va person o vung truoc xe; chua dat ro yeu cau mua dem va xe con trong FOV.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Tang xac suat car vao FOV va tao car o 3 muc gan/vua/xa, toi thieu khoang 20x20 px.
 
@@ -128,7 +128,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 659549ba.png](../labels_carla/overlay/659549ba.png)
 
-- Hien trang: Bus, person va vach duong ro; mat duong hoi uot nhung thieu mua lon truc tiep. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus, person va vach duong ro; mat duong hoi uot nhung thieu mua lon truc tiep. Doi chieu S-01: dat quan he bus-person va anh chieu toi; chua dat ro muc mua 42 va hieu ung mua tren camera.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 2, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung. Co 2 box visibility thap/rat nho, nen giu nhu mau kho nhung khong dung lam positive manh.
 - Can cai thien kich ban: Tang rain intensity, them giot nuoc tren kinh va phan xa den pha de xac thuc dem mua.
 
@@ -138,7 +138,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 6b3f55f3.png](../labels_carla/overlay/6b3f55f3.png)
 
-- Hien trang: Bus o giua, person gan than xe va co car nen; canh co chieu sau hon nhung traffic thua. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus o giua, person gan than xe va co car nen; canh co chieu sau hon nhung traffic thua. Doi chieu S-01: dat bus che tam nhin va co car phu; chua dat mat do giao thong cao va person bang ngang ro.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 1, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Them nhieu nguoi, nguoi cam o va cac huong person cat ngang trai-phai.
 
@@ -148,7 +148,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 72f550e0.png](../labels_carla/overlay/72f550e0.png)
 
-- Hien trang: Bus chan duong cong, person o ben trai; cay va nen toi tao ca kho low-light. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus chan duong cong, person o ben trai; cay va nen toi tao ca kho low-light. Doi chieu S-01: dat ca kho va bus che mot phan tam nhin; chua the hien ro person cat ngang va mua dang roi.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Them pha den do, xe dung noi duoi va tuong tac person-vehicle tai vach qua duong.
 
@@ -158,7 +158,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 8a6f0943.png](../labels_carla/overlay/8a6f0943.png)
 
-- Hien trang: Bus gan tuong/cot, person truoc xe; vung bong toi lon va tuong phan khong deu. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus gan tuong/cot, person truoc xe; vung bong toi lon va tuong phan khong deu. Doi chieu S-01: dat dieu kien chieu toi va bus gan 10-12 m; chua xac nhan duoc person bi che sau bus va mat do xe yeu.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 2, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Randomize exposure, khoang cach bus 10/12 m va vi tri person theo chieu sau.
 
@@ -168,7 +168,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 8ebd5b5d.png](../labels_carla/overlay/8ebd5b5d.png)
 
-- Hien trang: Bus truoc vach qua duong, person o phia phai; day la frame gan giao lo nhat. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus truoc vach qua duong, person o phia phai; day la frame gan giao lo nhat. Doi chieu S-01: dat boi canh person truoc bus tai vach qua duong; chua dat tinh huong person bang ngang va giao thong dong.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Tao frame car dang vuot bus hoac di nguoc chieu de co quan he nguy hiem ro hon.
 
@@ -178,7 +178,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 96ed17c4.png](../labels_carla/overlay/96ed17c4.png)
 
-- Hien trang: Bus trong khu vuc co mai, person truoc xe; anh vang phan xa manh va canh hep. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus trong khu vuc co mai, person truoc xe; anh vang phan xa manh va canh hep. Doi chieu S-01: dat bus-person nhung bi gioi han tam nhin; chua dat canh ngoai troi mua voi giot nuoc va phan xa den pha.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Tach nhom ham/duoi mai hoac bo sung frame ngoai troi mua de khong tron phan phoi.
 
@@ -188,7 +188,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 9aa52ae6.png](../labels_carla/overlay/9aa52ae6.png)
 
-- Hien trang: Bus giua pho, person phia truoc; mat duong sang nhung it car nhin thay. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus giua pho, person phia truoc; mat duong sang nhung it car nhin thay. Doi chieu S-01: dat bus gan nhu ngang duong va person truoc xe; chua dat yeu cau co xe con phia truoc va xe chay tu do.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Them xe con co box ro, tranh actor bi che hoan toan trong phan lon frame.
 
@@ -198,7 +198,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn a126bc19.png](../labels_carla/overlay/a126bc19.png)
 
-- Hien trang: Bus trung tam, person phia phai va co person xa; canh co chieu sau nhung van lap motif. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus trung tam, person phia phai va co person xa; canh co chieu sau nhung van lap motif. Doi chieu S-01: dat bus-person va co them actor xa; chua dat su da dang ve vi tri, muc che khuat va mat do giao thong.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Them frame person vua lo khoi bus, person bi che mot phan va bus khong luon nam vuong ngang.
 
@@ -208,7 +208,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn a3cc7d29.png](../labels_carla/overlay/a3cc7d29.png)
 
-- Hien trang: Bus nam ngang gan nhu chiem het trung tam; person lo ro phia truoc. Duong phan xa uot nhung hat mua khong thay ro. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus nam ngang gan nhu chiem het trung tam; person lo ro phia truoc. Duong phan xa uot nhung hat mua khong thay ro. Doi chieu S-01: dat bus gan nhu ngang duong va person o truoc bus; chua the hien ro mua 42, mat do xe va hanh dong person bang ngang.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 2, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung. Co 2 box visibility thap/rat nho, nen giu nhu mau kho nhung khong dung lam positive manh.
 - Can cai thien kich ban: Them frame bus chech 20-30 do va cho person lo 30-70% de co occlusion trung gian.
 
@@ -218,7 +218,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn aa16401a.png](../labels_carla/overlay/aa16401a.png)
 
-- Hien trang: Bus nam ngang, person o mep phai; nen tuong va den ro hon dau hieu mua. Bo cuc van dung S-01. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus nam ngang, person o mep phai; nen tuong va den ro hon dau hieu mua. Doi chieu S-01: dat bus gan nhu ngang duong va person o vung truoc xe; chua dat ro yeu cau mua dem va xe con trong FOV.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Tang xac suat car vao FOV va tao car o 3 muc gan/vua/xa, toi thieu khoang 20x20 px.
 
@@ -228,7 +228,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn b5167bd2.png](../labels_carla/overlay/b5167bd2.png)
 
-- Hien trang: Bus, person va vach duong ro; mat duong hoi uot nhung thieu mua lon truc tiep. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus, person va vach duong ro; mat duong hoi uot nhung thieu mua lon truc tiep. Doi chieu S-01: dat quan he bus-person va anh chieu toi; chua dat ro muc mua 42 va hieu ung mua tren camera.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Tang rain intensity, them giot nuoc tren kinh va phan xa den pha de xac thuc dem mua.
 
@@ -238,7 +238,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn ba18d40f.png](../labels_carla/overlay/ba18d40f.png)
 
-- Hien trang: Bus o giua, person gan than xe va co car nen; canh co chieu sau hon nhung traffic thua. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus o giua, person gan than xe va co car nen; canh co chieu sau hon nhung traffic thua. Doi chieu S-01: dat bus che tam nhin va co car phu; chua dat mat do giao thong cao va person bang ngang ro.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Them nhieu nguoi, nguoi cam o va cac huong person cat ngang trai-phai.
 
@@ -248,7 +248,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn cac46a37.png](../labels_carla/overlay/cac46a37.png)
 
-- Hien trang: Bus chan duong cong, person o ben trai; cay va nen toi tao ca kho low-light. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus chan duong cong, person o ben trai; cay va nen toi tao ca kho low-light. Doi chieu S-01: dat ca kho va bus che mot phan tam nhin; chua the hien ro person cat ngang va mua dang roi.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 2, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung. Co 2 box visibility thap/rat nho, nen giu nhu mau kho nhung khong dung lam positive manh.
 - Can cai thien kich ban: Them pha den do, xe dung noi duoi va tuong tac person-vehicle tai vach qua duong.
 
@@ -258,7 +258,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn d5f2d73a.png](../labels_carla/overlay/d5f2d73a.png)
 
-- Hien trang: Bus gan tuong/cot, person truoc xe; vung bong toi lon va tuong phan khong deu. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus gan tuong/cot, person truoc xe; vung bong toi lon va tuong phan khong deu. Doi chieu S-01: dat dieu kien chieu toi va bus gan 10-12 m; chua xac nhan duoc person bi che sau bus va mat do xe yeu.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 1, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung. Co 1 box visibility thap/rat nho, nen giu nhu mau kho nhung khong dung lam positive manh.
 - Can cai thien kich ban: Randomize exposure, khoang cach bus 10/12 m va vi tri person theo chieu sau.
 
@@ -268,7 +268,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn dc597ecd.png](../labels_carla/overlay/dc597ecd.png)
 
-- Hien trang: Bus truoc vach qua duong, person o phia phai; day la frame gan giao lo nhat. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus truoc vach qua duong, person o phia phai; day la frame gan giao lo nhat. Doi chieu S-01: dat boi canh person truoc bus tai vach qua duong; chua dat tinh huong person bang ngang va giao thong dong.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Tao frame car dang vuot bus hoac di nguoc chieu de co quan he nguy hiem ro hon.
 
@@ -278,7 +278,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn e04b23dc.png](../labels_carla/overlay/e04b23dc.png)
 
-- Hien trang: Bus trong khu vuc co mai, person truoc xe; anh vang phan xa manh va canh hep. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus trong khu vuc co mai, person truoc xe; anh vang phan xa manh va canh hep. Doi chieu S-01: dat bus-person nhung bi gioi han tam nhin; chua dat canh ngoai troi mua voi giot nuoc va phan xa den pha.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 2, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Tach nhom ham/duoi mai hoac bo sung frame ngoai troi mua de khong tron phan phoi.
 
@@ -288,7 +288,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn e2d4c819.png](../labels_carla/overlay/e2d4c819.png)
 
-- Hien trang: Bus giua pho, person phia truoc; mat duong sang nhung it car nhin thay. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus giua pho, person phia truoc; mat duong sang nhung it car nhin thay. Doi chieu S-01: dat bus gan nhu ngang duong va person truoc xe; chua dat yeu cau co xe con phia truoc va xe chay tu do.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
 - Can cai thien kich ban: Them xe con co box ro, tranh actor bi che hoan toan trong phan lon frame.
 
@@ -298,7 +298,7 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn f49a4e3a.png](../labels_carla/overlay/f49a4e3a.png)
 
-- Hien trang: Bus trung tam, person phia phai va co person xa; canh co chieu sau nhung van lap motif. So voi S-01, bus/person dung muc tieu, con mua va mat do xe chua du ro.
+- Hien trang: Bus trung tam, person phia phai va co person xa; canh co chieu sau nhung van lap motif. Doi chieu S-01: dat bus-person va co them actor xa; chua dat su da dang ve vi tri, muc che khuat va mat do giao thong.
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 1, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung. Co 1 box visibility thap/rat nho, nen giu nhu mau kho nhung khong dung lam positive manh.
 - Can cai thien kich ban: Them frame person vua lo khoi bus, person bi che mot phan va bus khong luon nam vuong ngang.
 
