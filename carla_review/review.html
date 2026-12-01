@@ -44,13 +44,20 @@
     <p class="hint">Ảnh gốc ở bên trái, overlay nhãn ở bên phải. Nội dung được tự động lưu trong trình duyệt theo từng ảnh.</p>
     <section id="scenarioPanel" hidden style="margin-bottom:16px; background:#1f2937; border:1px solid #4b5563; border-radius:8px; padding:14px;">
       <h2 style="margin:0 0 8px; font-size:18px;">S-01 · Người băng qua đường trước xe buýt, đêm mưa</h2>
-      <ul>
-        <li>CARLA 0.9.16, Town03; mặt trời −8°; ảnh 960×540; camera trên xe, cao 1,6 m, pitch −5°, FOV 90°.</li>
-        <li>Thời tiết yêu cầu: mưa 42, mây 66, sương 12.</li>
-        <li>Bus Mitsubishi Fuso Rosa cách camera khoảng 10–12 m, nằm gần như ngang đường và che tầm nhìn.</li>
-        <li>Person chính băng ngang phía trước bus; một số frame có person bị khuất sau bus.</li>
-        <li>Có xe con phía trước và xe chạy tự do trên bản đồ; mật độ tối đa 40 xe và 20 người.</li>
-      </ul>
+      <p><strong>Mục đích:</strong> Dữ liệu huấn luyện nhận diện <code>person</code>, <code>car</code>, <code>bus</code> cho ca hiếm và nguy hiểm: xe buýt chắn ngang tầm nhìn, người đi bộ băng qua.</p>
+      <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+        <tbody>
+          <tr><th style="text-align:left; padding:7px; border-bottom:1px solid #4b5563;">Nhóm</th><th style="text-align:left; padding:7px; border-bottom:1px solid #4b5563;">Giá trị yêu cầu</th></tr>
+          <tr><td style="padding:7px; border-bottom:1px solid #374151;">Mô phỏng</td><td style="padding:7px; border-bottom:1px solid #374151;">CARLA 0.9.16, bản đồ Town03, seed 1729</td></tr>
+          <tr><td style="padding:7px; border-bottom:1px solid #374151;">Thời điểm</td><td style="padding:7px; border-bottom:1px solid #374151;">Mặt trời −8° (chập tối)</td></tr>
+          <tr><td style="padding:7px; border-bottom:1px solid #374151;">Thời tiết</td><td style="padding:7px; border-bottom:1px solid #374151;">Mưa 42, mây 66, sương 12 (thang 0–100)</td></tr>
+          <tr><td style="padding:7px; border-bottom:1px solid #374151;">Mật độ</td><td style="padding:7px; border-bottom:1px solid #374151;">Tối đa 40 xe, 20 người đi bộ</td></tr>
+          <tr><td style="padding:7px; border-bottom:1px solid #374151;">Camera</td><td style="padding:7px; border-bottom:1px solid #374151;">Gắn trên xe: trước 1,5 m, cao 1,6 m, pitch −5°, FOV ngang 90°, ảnh 960×540</td></tr>
+          <tr><td style="padding:7px; border-bottom:1px solid #374151;">Xe buýt</td><td style="padding:7px; border-bottom:1px solid #374151;">Mitsubishi Fuso Rosa, cách xe khoảng 10–12 m, nằm gần như ngang đường</td></tr>
+          <tr><td style="padding:7px; border-bottom:1px solid #374151;">Người đi bộ</td><td style="padding:7px; border-bottom:1px solid #374151;">Người chính băng ngang phía trước xe buýt; một số frame có thêm người khuất sau xe buýt</td></tr>
+          <tr><td style="padding:7px;">Xe khác</td><td style="padding:7px;">Một xe con phía trước và xe chạy tự do trên bản đồ</td></tr>
+        </tbody>
+      </table>
       <p class="hint">Khi review, ghi rõ ảnh đạt/chưa đạt từng điểm: vị trí bus, hành động và mức che khuất của person, car, mưa/ánh sáng và mật độ giao thông.</p>
     </section>
     <section class="grid">
