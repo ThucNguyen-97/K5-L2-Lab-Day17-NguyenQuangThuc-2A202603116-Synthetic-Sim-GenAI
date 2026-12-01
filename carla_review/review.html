@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CARLA Review 30 ảnh</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #111827; color: #e5e7eb; }
+    header { position: sticky; top: 0; z-index: 2; background: #1f2937; padding: 12px 20px; border-bottom: 1px solid #374151; }
+    h1 { margin: 0 0 8px; font-size: 20px; }
+    .bar, .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    button, select, input, textarea { font: inherit; border: 1px solid #4b5563; border-radius: 6px; background: #111827; color: #e5e7eb; padding: 8px; }
+    button { cursor: pointer; background: #2563eb; border-color: #2563eb; }
+    button.secondary { background: #374151; border-color: #4b5563; }
+    main { max-width: 1500px; margin: 18px auto; padding: 0 18px 40px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    figure { margin: 0; background: #1f2937; border-radius: 8px; padding: 10px; }
+    figcaption { margin-bottom: 8px; font-weight: 600; }
+    img { display: block; width: 100%; height: auto; background: #000; }
+    .form { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: grid; gap: 5px; font-weight: 600; }
+    textarea { min-height: 100px; resize: vertical; }
+    .wide { grid-column: 1 / -1; }
+    .hint { color: #9ca3af; font-size: 13px; }
+    @media (max-width: 850px) { .grid, .form { grid-template-columns: 1fr; } .wide { grid-column: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CARLA Review — 30 ảnh đối chiếu S-01</h1>
+    <div class="bar">
+      <button id="prev">← Ảnh trước</button>
+      <button id="next">Ảnh tiếp →</button>
+      <select id="picker" aria-label="Chọn ảnh"></select>
+      <span id="counter"></span>
+      <button class="secondary" id="clear">Xóa ghi chú ảnh này</button>
+      <button class="secondary" id="export">Xuất ghi chú JSON</button>
+    </div>
+  </header>
+
+  <main>
+    <p class="hint">Ảnh gốc ở bên trái, overlay nhãn ở bên phải. Nội dung được tự động lưu trong trình duyệt theo từng ảnh.</p>
+    <section class="grid">
+      <figure><figcaption>Ảnh gốc</figcaption><img id="original" alt="Ảnh CARLA gốc"></figure>
+      <figure><figcaption>Overlay nhãn</figcaption><img id="overlay" alt="Overlay nhãn CARLA"></figure>
+    </section>
+    <section class="form">
+      <label>Đánh giá nhanh
+        <select id="status"><option value="dat">Đạt phần lớn S-01</option><option value="mot_phan">Đạt một phần</option><option value="chua_dat">Chưa đạt S-01</option><option value="hard_case">Hard case / visibility thấp</option></select>
+      </label>
+      <label>Đối chiếu S-01
+        <textarea id="scenario" placeholder="Bus có gần ngang đường không? Person có băng ngang trước bus không? Mưa, chập tối, car và mật độ giao thông có thể hiện không?"></textarea>
+      </label>
+      <label>Nhận xét nhãn
+        <textarea id="labels" placeholder="Box có sát phần nhìn thấy không? Có vật thể thiếu nhãn, quá nhỏ hoặc bị che không?"></textarea>
+      </label>
+      <label>Cần cải thiện kịch bản
+        <textarea id="improve" placeholder="Nêu thay đổi cụ thể cho lần chạy sau."></textarea>
+      </label>
+    </section>
+  </main>
+
+  <script>
+    const images = [
+      '0043cbf5.png','097fbf54.png','1351ff43.png','1ec8b76a.png','2b359456.png','316d1bd3.png','3c3a5540.png','40394169.png','4cdef839.png','506e3c94.png',
+      '5b7d2bfe.png','6274601d.png','659549ba.png','6b3f55f3.png','72f550e0.png','8a6f0943.png','8ebd5b5d.png','96ed17c4.png','9aa52ae6.png','a126bc19.png',
+      'a3cc7d29.png','aa16401a.png','b5167bd2.png','ba18d40f.png','cac46a37.png','d5f2d73a.png','dc597ecd.png','e04b23dc.png','e2d4c819.png','f49a4e3a.png'
+    ];
+    const key = 'day17-carla-review-v1';
+    const state = JSON.parse(localStorage.getItem(key) || '{}');
+    let index = 0;
+    const $ = id => document.getElementById(id);
+    images.forEach((name, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${String(i + 1).padStart(2, '0')} — ${name}`; $('picker').appendChild(o); });
+    function save() { state[images[index]] = { status: $('status').value, scenario: $('scenario').value, labels: $('labels').value, improve: $('improve').value }; localStorage.setItem(key, JSON.stringify(state)); }
+    function load() { const name = images[index], item = state[name] || {}; $('picker').value = index; $('counter').textContent = `${index + 1} / ${images.length} — ${name}`; $('original').src = `images/${name}`; $('overlay').src = `overlays/${name}`; $('status').value = item.status || 'dat'; $('scenario').value = item.scenario || ''; $('labels').value = item.labels || ''; $('improve').value = item.improve || ''; }
+    function move(step) { save(); index = (index + step + images.length) % images.length; load(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    $('prev').onclick = () => move(-1); $('next').onclick = () => move(1); $('picker').onchange = e => { save(); index = Number(e.target.value); load(); };
+    ['status','scenario','labels','improve'].forEach(id => $(id).addEventListener('input', save));
+    $('clear').onclick = () => { delete state[images[index]]; localStorage.setItem(key, JSON.stringify(state)); load(); };
+    $('export').onclick = () => { save(); const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'carla_review_notes.json'; a.click(); URL.revokeObjectURL(a.href); };
+    load();
+  </script>
+</body>
+</html>
