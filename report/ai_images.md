@@ -40,6 +40,18 @@
 | G4 | 4 | Sương mù/ngược sáng, bus và car xa | Ca visibility thấp; không mở rộng box ra vùng sương. |
 | G5 | 4 | Giao thông đông, nhiều bus/car/person | Bù mật độ và tương tác nhiều lớp; rà box nhỏ/chồng lấn. |
 
+### Kiểm tra định lượng sau khi rà box
+
+| Nhóm | Số ảnh | `person` | `car` | `bus` | Ghi chú QA |
+|---|---:|---:|---:|---:|---|
+| G1 | 4 | 3 | 10 | 4 | `g1_01.png` không có person nhìn thấy; giữ như hard case và không tạo box giả. |
+| G2 | 4 | 6 | 8 | 3 | Người qua đường và xe trong mưa đã được rà box theo phần nhìn thấy. |
+| G3 | 4 | 16 | 9 | 0 | Đúng mục tiêu ngõ hẹp; nhóm này không bắt buộc phải có bus. |
+| G4 | 4 | 3 | 7 | 4 | Vật thể xa/sương mù được kiểm tra, box không mở rộng ra vùng sương. |
+| G5 | 4 | 8 | 14 | 5 | Có mật độ xe và người cao hơn, cần lưu ý các vật thể nhỏ ở xa. |
+
+Tổng cộng có 20 ảnh và 100 bounding box hợp lệ: 36 `person`, 48 `car`, 16 `bus`. Các box đều nằm trong ảnh 960×540, có kích thước dương và chỉ dùng ba lớp theo taxonomy của bài. Việc giữ `g1_01.png` không có box `person` là chủ ý kiểm soát chất lượng: không gán nhãn cho vật thể không quan sát được, đồng thời ghi nhận đây là sai lệch nội dung so với prompt G1 để tránh thổi phồng kết quả.
+
 ## Lỗi thường gặp và cách xử lý
 
 - Vật thể ở xa hoặc bị sương/mưa che có box nhỏ; kiểm tra thủ công và bỏ vật dưới khoảng 20×20 px nếu không đủ rõ.
