@@ -6,7 +6,7 @@
 - Số ảnh sinh ban đầu: 5 contact sheet, tương đương 20 panel ảnh.
 - Số ảnh giữ lại: 20 ảnh, gồm 4 ảnh cho mỗi nhóm G1–G5.
 - Kích thước ảnh sau khi cắt: 960×540 px.
-- Box: dùng YOLO11n để đề xuất box ban đầu, sau đó lưu theo taxonomy `person`, `car`, `bus` trong `ai_images/boxes.xml`. Các box cần được rà lại thủ công trước khi nộp chính thức.
+- Box: YOLO11n được dùng để đề xuất ban đầu; sau đó toàn bộ box được rà và chỉnh thủ công trên CVAT task #66/job #56 theo taxonomy `person`, `car`, `bus`. File cuối trong `ai_images/boxes.xml` có 100 box cho 20 ảnh: 36 `person`, 48 `car`, 16 `bus`.
 
 ## Prompt đã dùng
 
@@ -43,7 +43,7 @@
 ## Lỗi thường gặp và cách xử lý
 
 - Vật thể ở xa hoặc bị sương/mưa che có box nhỏ; kiểm tra thủ công và bỏ vật dưới khoảng 20×20 px nếu không đủ rõ.
-- YOLO có thể nhầm người/xe ở vùng phản xạ hoặc chồng lấn; chạy `python scripts/label_ai.py --resume ai_images/boxes.xml` để rà lại.
+- Các box cuối đã được kiểm tra thủ công trên CVAT; nếu cần chỉnh tiếp có thể mở lại task #66/job #56 hoặc chạy `python scripts/label_ai.py --resume ai_images/boxes.xml`.
 - Không gán nhãn xe máy/xe đạp; chỉ giữ `person`, `car`, `bus`.
 
 ## So với CARLA
