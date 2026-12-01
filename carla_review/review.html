@@ -19,6 +19,14 @@
     figcaption { margin-bottom: 8px; font-weight: 600; }
     img { display: block; width: 100%; height: auto; background: #000; }
     .form { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .table-wrap { margin-top: 16px; overflow-x: auto; background: #1f2937; border-radius: 8px; padding: 10px; }
+    table { width: 100%; min-width: 1100px; border-collapse: collapse; }
+    th, td { border: 1px solid #4b5563; padding: 7px; vertical-align: top; }
+    th { background: #374151; text-align: left; position: sticky; top: 0; z-index: 1; }
+    td.image-cell { min-width: 125px; font-weight: 700; }
+    td.quick-cell { min-width: 150px; }
+    td.row-title { min-width: 155px; font-weight: 700; color: #bfdbfe; }
+    td textarea { width: 100%; min-width: 155px; min-height: 74px; box-sizing: border-box; }
     label { display: grid; gap: 5px; font-weight: 600; }
     textarea { min-height: 100px; resize: vertical; }
     .wide { grid-column: 1 / -1; }
@@ -66,19 +74,11 @@
       <figure><figcaption>Ảnh gốc</figcaption><img id="original" alt="Ảnh CARLA gốc"></figure>
       <figure><figcaption>Overlay nhãn</figcaption><img id="overlay" alt="Overlay nhãn CARLA"></figure>
     </section>
-    <section class="form">
-      <label>Đánh giá nhanh
-        <select id="status"><option value="dat">Đạt phần lớn S-01</option><option value="mot_phan">Đạt một phần</option><option value="chua_dat">Chưa đạt S-01</option><option value="hard_case">Hard case / visibility thấp</option></select>
-      </label>
-      <label>Đối chiếu S-01
-        <textarea id="scenario" placeholder="Bus có gần ngang đường không? Person có băng ngang trước bus không? Mưa, chập tối, car và mật độ giao thông có thể hiện không?"></textarea>
-      </label>
-      <label>Nhận xét nhãn
-        <textarea id="labels" placeholder="Box có sát phần nhìn thấy không? Có vật thể thiếu nhãn, quá nhỏ hoặc bị che không?"></textarea>
-      </label>
-      <label>Cần cải thiện kịch bản
-        <textarea id="improve" placeholder="Nêu thay đổi cụ thể cho lần chạy sau."></textarea>
-      </label>
+    <section class="table-wrap">
+      <table id="reviewTable">
+        <thead><tr><th>Tên ảnh</th><th>Đánh giá nhanh</th><th>Nội dung review</th><th>Thời tiết</th><th>Xe buýt</th><th>Người đi bộ</th><th>Xe khác</th></tr></thead>
+        <tbody></tbody>
+      </table>
     </section>
   </main>
 
@@ -92,17 +92,23 @@
     const state = JSON.parse(localStorage.getItem(key) || '{}');
     let index = 0;
     const $ = id => document.getElementById(id);
+    const rowTypes = ['Đối chiếu S-01', 'Nhận xét nhãn', 'Cần cải thiện kịch bản'];
+    const categories = ['weather', 'bus', 'person', 'other'];
+    const categoryLabels = { weather: 'Thời tiết', bus: 'Xe buýt', person: 'Người đi bộ', other: 'Xe khác' };
+    const statusOptions = [['dat','Đạt phần lớn S-01'],['mot_phan','Đạt một phần'],['chua_dat','Chưa đạt S-01'],['hard_case','Hard case / visibility thấp']];
     images.forEach((name, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${String(i + 1).padStart(2, '0')} — ${name}`; $('picker').appendChild(o); });
-    function save(showMessage = false) { state[images[index]] = { status: $('status').value, scenario: $('scenario').value, labels: $('labels').value, improve: $('improve').value }; localStorage.setItem(key, JSON.stringify(state)); if (showMessage) { $('saveStatus').textContent = `Đã lưu ${new Date().toLocaleTimeString('vi-VN')}`; setTimeout(() => $('saveStatus').textContent = '', 2500); } }
-    function load() { const name = images[index], item = state[name] || {}; $('picker').value = index; $('counter').textContent = `${index + 1} / ${images.length} — ${name}`; $('original').src = `images/${name}`; $('overlay').src = `overlays/${name}`; $('status').value = item.status || 'dat'; $('scenario').value = item.scenario || ''; $('labels').value = item.labels || ''; $('improve').value = item.improve || ''; }
+    function ensureItem(name) { if (!state[name]) state[name] = { status: 'dat', cells: {} }; if (!state[name].cells) state[name].cells = {}; rowTypes.forEach(row => { if (!state[name].cells[row]) state[name].cells[row] = {}; categories.forEach(cat => { if (state[name].cells[row][cat] === undefined) state[name].cells[row][cat] = ''; }); }); return state[name]; }
+    function renderTable() { const tbody = $('reviewTable').querySelector('tbody'); tbody.innerHTML = ''; images.forEach((name, i) => { const item = ensureItem(name); rowTypes.forEach((row, ri) => { const tr = document.createElement('tr'); if (ri === 0) { const image = document.createElement('td'); image.className = 'image-cell'; image.rowSpan = 3; image.textContent = name; image.onclick = () => { index = i; load(); window.scrollTo({ top: 0, behavior: 'smooth' }); }; tr.appendChild(image); const quick = document.createElement('td'); quick.className = 'quick-cell'; quick.rowSpan = 3; const select = document.createElement('select'); select.dataset.name = name; statusOptions.forEach(([value,label]) => { const opt = document.createElement('option'); opt.value = value; opt.textContent = label; select.appendChild(opt); }); select.value = item.status; select.onchange = () => { item.status = select.value; persist(); }; quick.appendChild(select); tr.appendChild(quick); } const title = document.createElement('td'); title.className = 'row-title'; title.textContent = row; tr.appendChild(title); categories.forEach(cat => { const td = document.createElement('td'); const area = document.createElement('textarea'); area.value = item.cells[row][cat]; area.placeholder = `Nhập ${categoryLabels[cat].toLowerCase()}...`; area.dataset.name = name; area.dataset.row = row; area.dataset.cat = cat; area.oninput = () => { item.cells[row][cat] = area.value; persist(); }; td.appendChild(area); tr.appendChild(td); }); tbody.appendChild(tr); }); }); }
+    function persist(showMessage = false) { localStorage.setItem(key, JSON.stringify(state)); if (showMessage) { $('saveStatus').textContent = `Đã lưu ${new Date().toLocaleTimeString('vi-VN')}`; setTimeout(() => $('saveStatus').textContent = '', 2500); } }
+    function save(showMessage = false) { persist(showMessage); }
+    function load() { ensureItem(images[index]); $('picker').value = index; $('counter').textContent = `${index + 1} / ${images.length} — ${images[index]}`; $('original').src = `images/${images[index]}`; $('overlay').src = `overlays/${images[index]}`; }
     function move(step) { save(); index = (index + step + images.length) % images.length; load(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     $('prev').onclick = () => move(-1); $('next').onclick = () => move(1); $('picker').onchange = e => { save(); index = Number(e.target.value); load(); };
     $('scenarioBtn').onclick = () => { $('scenarioPanel').hidden = !$('scenarioPanel').hidden; };
     $('save').onclick = () => save(true);
-    ['status','scenario','labels','improve'].forEach(id => $(id).addEventListener('input', save));
-    $('clear').onclick = () => { delete state[images[index]]; localStorage.setItem(key, JSON.stringify(state)); load(); };
+    $('clear').onclick = () => { delete state[images[index]]; persist(); renderTable(); load(); };
     $('export').onclick = () => { save(); const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'carla_review_notes.json'; a.click(); URL.revokeObjectURL(a.href); };
-    load();
+    renderTable(); load();
   </script>
 </body>
 </html>
