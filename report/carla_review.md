@@ -1,6 +1,6 @@
-# Report review lô ảnh CARLA
+# Báo cáo review lô ảnh CARLA
 
-Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3 dòng; ảnh thứ hai vẽ [nhãn mô phỏng](../labels_carla/README.md). Cuối file viết tổng kết cho cả lô.
+Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được đối chiếu với ảnh gốc trong `data/class_pack/road/qc/rgb/`; ảnh overlay dùng để kiểm tra [nhãn mô phỏng](../labels_carla/README.md). Mỗi ảnh được đánh giá theo ba khía cạnh: hiện trạng hình ảnh, chất lượng nhãn và khả năng cải thiện kịch bản.
 
 ## 01. 0043cbf5.png
 
@@ -302,8 +302,36 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Mỗi ảnh điền 3
 - Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 1, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung. Co 1 box visibility thap/rat nho, nen giu nhu mau kho nhung khong dung lam positive manh.
 - Can cai thien kich ban: Them frame person vua lo khoi bus, person bi che mot phan va bus khong luon nam vuong ngang.
 
-## Tổng kết cả lô
+## Tổng kết và đánh giá cả lô
 
-- 3 vấn đề lặp lại nhiều nhất: bus nam ngang chiem trung tam; person thuong lo hoan toan va it muc che khuat trung gian; mat duong phan sang nhung mua/giot nuoc kho thay, car visible it.
-- Tình huống còn thiếu: car gan-vua co box du lon, nhieu person cung luc, person ban che sau bus, bus chech, giao lo/gio dong va nhieu muc mua/suong.
-- Đề xuất kịch bản cho lần chạy sau: tao ma tran khoang cach bus 10/12 m x goc 0/20/30 do x visibility person 1.0/0.7/0.4; tang car vao FOV; them giot nuoc kinh, den pha va frame giao lo. Dung G1-G5 trong SCENARIO.md de bu phan phoi.
+### 1. Hiện trạng dữ liệu
+
+- **Bus:** xuất hiện khá ổn định nhưng thường nằm ngang, chiếm vùng trung tâm và tạo bố cục lặp lại. Cách đặt này giúp kiểm tra bus dễ dàng nhưng chưa đại diện cho nhiều góc nhìn thực tế như bus đi cùng chiều, quay chéo, đi vào giao lộ hoặc chỉ xuất hiện một phần ở mép ảnh.
+- **Person:** phần lớn person lộ khá rõ và đứng gần bus. Lô ảnh còn ít trường hợp person bị che một phần, đi cắt ngang, đứng ở nhiều khoảng cách hoặc xuất hiện đồng thời theo nhóm.
+- **Car:** car xuất hiện không đều; nhiều ảnh không có car nhìn rõ hoặc car ở xa, kích thước box nhỏ. Điều này làm lô dữ liệu chưa đủ tốt để đánh giá khả năng nhận diện car trong điều kiện đông xe.
+- **Thời tiết và ánh sáng:** mặt đường có dấu hiệu phản xạ ướt và một số ảnh có vùng tối, nhưng mưa, giọt nước trên kính, sương và phản xạ đèn chưa thể hiện mạnh. Vì vậy, yếu tố thời tiết chưa tạo ra khác biệt rõ giữa các ảnh.
+- **Đa dạng bối cảnh:** một số nhóm ảnh lặp lại nền đường, vị trí bus và cách bố trí person. Các ảnh vẫn phù hợp mục tiêu S-01, nhưng độ đa dạng của kịch bản còn hạn chế.
+
+### 2. Chất lượng nhãn
+
+- Các lớp chính `person`, `car`, `bus` được sử dụng đúng taxonomy của bài.
+- Các box nhìn chung bám theo phần vật thể quan sát được; actor bị che hoàn toàn được loại khỏi phần nhìn thấy là hợp lý.
+- Một số box nhỏ hoặc visibility thấp nên được giữ như **hard case**, không nên xem là mẫu positive mạnh để đánh giá chất lượng nhận diện thông thường.
+- Khi dùng lô này cho huấn luyện hoặc benchmark, nên tách riêng các ảnh có vật thể quá nhỏ, bị che nhiều hoặc nằm sát biên ảnh để tránh làm sai lệch kết quả.
+
+### 3. Tình huống còn thiếu
+
+- Person bị bus che 30–70%, chỉ lộ đầu hoặc thân người.
+- Hai hoặc nhiều person cùng xuất hiện, có hướng di chuyển khác nhau.
+- Car ở ba mức khoảng cách gần, trung bình và xa, với kích thước box tối thiểu đủ để nhận diện.
+- Bus quay chéo 20–30°, đi cùng chiều, đi ngược chiều hoặc chỉ chiếm một phần khung hình.
+- Giao lộ đông xe, car vượt bus, người băng qua đường và tình huống tương tác person–vehicle.
+- Mưa lớn, sương mù, giọt nước trên kính, đèn pha và phản xạ mặt đường ở nhiều mức cường độ.
+
+### 4. Đề xuất kịch bản cho lần chạy sau
+
+Nên tạo ma trận dữ liệu theo các biến: khoảng cách bus 10/12 m; góc bus 0/20/30°; visibility của person 1.0/0.7/0.4; mật độ car thấp/vừa/cao; và cường độ mưa nhẹ/vừa/nặng. Mỗi tổ hợp nên có nhiều vị trí camera và hướng di chuyển khác nhau. Đồng thời cần tăng xác suất car vào vùng nhìn thấy, thêm person bị che một phần, bổ sung bối cảnh giao lộ và ghi nhận rõ các hard case trong metadata.
+
+### Kết luận
+
+Lô CARLA hiện tại **đủ để review 30 ảnh và xác nhận các lớp nhãn cơ bản**, nhưng chưa đủ đa dạng để đại diện cho toàn bộ kịch bản giao thông mưa có bus, car và person. Vấn đề ưu tiên cần cải thiện là giảm bố cục bus nằm ngang lặp lại, tăng car nhìn rõ, tạo nhiều mức che khuất person và làm cho hiệu ứng mưa/ánh sáng thể hiện trực tiếp hơn.
