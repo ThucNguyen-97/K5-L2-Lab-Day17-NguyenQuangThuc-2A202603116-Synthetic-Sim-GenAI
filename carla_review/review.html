@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CARLA Review 30 ảnh</title>
   <style>
-    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; font-size: 14px; }
     body { margin: 0; background: #111827; color: #e5e7eb; }
     header { position: sticky; top: 0; z-index: 2; background: #1f2937; padding: 12px 20px; border-bottom: 1px solid #374151; }
-    h1 { margin: 0 0 8px; font-size: 20px; }
+    h1 { margin: 0 0 8px; font-size: 17px; }
     .bar, .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     button, select, input, textarea { font: inherit; border: 1px solid #4b5563; border-radius: 6px; background: #111827; color: #e5e7eb; padding: 8px; }
     button { cursor: pointer; background: #2563eb; border-color: #2563eb; }
@@ -28,7 +28,7 @@
     td.quick-cell { min-width: 150px; }
     td.row-title { min-width: 155px; font-weight: 700; color: #bfdbfe; }
     td textarea { width: 100%; min-width: 155px; min-height: 74px; box-sizing: border-box; }
-    .review-block { margin-bottom: 18px; }
+    .review-block { margin-bottom: 18px; font-size: 12px; }
     .review-block th { position: static; }
     .review-block th:first-child { width: 180px; }
     .review-block .image-value { color: #bfdbfe; font-weight: 700; }
@@ -57,7 +57,6 @@
   </header>
 
   <main>
-    <p class="hint">Ảnh gốc ở bên trái, overlay nhãn ở bên phải. Nội dung được tự động lưu trong trình duyệt theo từng ảnh.</p>
     <section id="scenarioPanel" hidden style="margin-bottom:16px; background:#1f2937; border:1px solid #4b5563; border-radius:8px; padding:14px;">
       <h2 style="margin:0 0 8px; font-size:18px;">S-01 · Người băng qua đường trước xe buýt, đêm mưa</h2>
       <p><strong>Mục đích:</strong> Dữ liệu huấn luyện nhận diện <code>person</code>, <code>car</code>, <code>bus</code> cho ca hiếm và nguy hiểm: xe buýt chắn ngang tầm nhìn, người đi bộ băng qua.</p>
