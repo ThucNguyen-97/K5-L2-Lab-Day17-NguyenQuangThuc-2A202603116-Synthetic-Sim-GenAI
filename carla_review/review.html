@@ -34,6 +34,7 @@
       <button id="next">Ảnh tiếp →</button>
       <select id="picker" aria-label="Chọn ảnh"></select>
       <span id="counter"></span>
+      <button class="secondary" id="scenarioBtn">Xem kịch bản S-01</button>
       <button class="secondary" id="clear">Xóa ghi chú ảnh này</button>
       <button class="secondary" id="export">Xuất ghi chú JSON</button>
     </div>
@@ -41,6 +42,17 @@
 
   <main>
     <p class="hint">Ảnh gốc ở bên trái, overlay nhãn ở bên phải. Nội dung được tự động lưu trong trình duyệt theo từng ảnh.</p>
+    <section id="scenarioPanel" hidden style="margin-bottom:16px; background:#1f2937; border:1px solid #4b5563; border-radius:8px; padding:14px;">
+      <h2 style="margin:0 0 8px; font-size:18px;">S-01 · Người băng qua đường trước xe buýt, đêm mưa</h2>
+      <ul>
+        <li>CARLA 0.9.16, Town03; mặt trời −8°; ảnh 960×540; camera trên xe, cao 1,6 m, pitch −5°, FOV 90°.</li>
+        <li>Thời tiết yêu cầu: mưa 42, mây 66, sương 12.</li>
+        <li>Bus Mitsubishi Fuso Rosa cách camera khoảng 10–12 m, nằm gần như ngang đường và che tầm nhìn.</li>
+        <li>Person chính băng ngang phía trước bus; một số frame có person bị khuất sau bus.</li>
+        <li>Có xe con phía trước và xe chạy tự do trên bản đồ; mật độ tối đa 40 xe và 20 người.</li>
+      </ul>
+      <p class="hint">Khi review, ghi rõ ảnh đạt/chưa đạt từng điểm: vị trí bus, hành động và mức che khuất của person, car, mưa/ánh sáng và mật độ giao thông.</p>
+    </section>
     <section class="grid">
       <figure><figcaption>Ảnh gốc</figcaption><img id="original" alt="Ảnh CARLA gốc"></figure>
       <figure><figcaption>Overlay nhãn</figcaption><img id="overlay" alt="Overlay nhãn CARLA"></figure>
@@ -76,6 +88,7 @@
     function load() { const name = images[index], item = state[name] || {}; $('picker').value = index; $('counter').textContent = `${index + 1} / ${images.length} — ${name}`; $('original').src = `images/${name}`; $('overlay').src = `overlays/${name}`; $('status').value = item.status || 'dat'; $('scenario').value = item.scenario || ''; $('labels').value = item.labels || ''; $('improve').value = item.improve || ''; }
     function move(step) { save(); index = (index + step + images.length) % images.length; load(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     $('prev').onclick = () => move(-1); $('next').onclick = () => move(1); $('picker').onchange = e => { save(); index = Number(e.target.value); load(); };
+    $('scenarioBtn').onclick = () => { $('scenarioPanel').hidden = !$('scenarioPanel').hidden; };
     ['status','scenario','labels','improve'].forEach(id => $(id).addEventListener('input', save));
     $('clear').onclick = () => { delete state[images[index]]; localStorage.setItem(key, JSON.stringify(state)); load(); };
     $('export').onclick = () => { save(); const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'carla_review_notes.json'; a.click(); URL.revokeObjectURL(a.href); };
