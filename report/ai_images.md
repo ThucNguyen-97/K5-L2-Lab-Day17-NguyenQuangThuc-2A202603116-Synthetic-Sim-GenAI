@@ -2,7 +2,7 @@
 
 ## Công cụ và dữ liệu
 
-- Model / công cụ: OpenAI built-in image generator; ảnh được sinh dạng contact sheet 2x2 rồi cắt thành 20 ảnh dashcam riêng. Nếu đổi sang Gemini, giữ nguyên nhóm và cập nhật dòng này cùng prompt thực tế.
+- Model / công cụ: Google Gemini; ảnh được sinh dạng contact sheet 2x2 rồi cắt thành 20 ảnh dashcam riêng.
 - Số ảnh sinh ban đầu: 5 contact sheet, tương đương 20 panel ảnh.
 - Số ảnh giữ lại: 20 ảnh, gồm 4 ảnh cho mỗi nhóm G1–G5.
 - Kích thước ảnh sau khi cắt: 960×540 px.
