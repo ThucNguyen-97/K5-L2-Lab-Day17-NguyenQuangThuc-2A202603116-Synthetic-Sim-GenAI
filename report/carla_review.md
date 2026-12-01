@@ -8,9 +8,10 @@ Kịch bản của lô: xem [SCENARIO.md](../SCENARIO.md). Bộ ảnh được �
 
 ![nhãn 0043cbf5.png](../labels_carla/overlay/0043cbf5.png)
 
-- Hien trang: Bus nam ngang gan nhu chiem het trung tam; person lo ro phia truoc. Duong phan xa uot nhung hat mua khong thay ro. Doi chieu S-01: dat bus gan nhu ngang duong va person o truoc bus; chua the hien ro mua 42, mat do xe va hanh dong person bang ngang.
-- Nhan xet nhan: Nhan bus/person/car nhin thay: {'person': 1, 'car': 0, 'bus': 1}. Box cua vat nhin thay canh sat; actor bi che hoan toan de null la dung.
-- Can cai thien kich ban: Them frame bus chech 20-30 do va cho person lo 30-70% de co occlusion trung gian.
+- Hien trang: Xe buýt nằm gần ngang đường và che phần lớn tầm nhìn; người đi bộ đang băng qua phía trước xe buýt. Mặt đường có phản xạ ướt nhưng hiệu ứng mưa chưa rõ, ánh sáng chập tối chưa nổi bật và không thấy xe con phía trước hoặc xe chạy tự do.
+- Nhan xet nhan: Nhãn bus và person đều có mặt đúng với vật thể quan sát được. Box bus bao phủ khá sát toàn bộ xe; box person bao quanh phần cơ thể nhìn thấy. Không thấy car rõ trong ảnh nên không phát hiện box car.
+- Doi chieu S-01: Xe buýt nằm gần ngang đường và che phần lớn tầm nhìn; người đi bộ đang băng qua phía trước xe buýt. Hiệu ứng mưa chưa rõ, ánh sáng chập tối chưa nổi bật, xe con phía trước hoặc xe chạy tự do không thấy. Ảnh mới đạt một phần các điều kiện của S-01.
+- Can cai thien kich ban: Tăng hiệu ứng mưa và giọt nước trên kính; làm rõ ánh sáng chập tối và phản xạ mặt đường; bổ sung ít nhất một xe con ở phía trước hoặc trong vùng nhìn thấy; tạo thêm frame người đi bộ chỉ lộ một phần sau bus để tăng mức độ che khuất và đa dạng dữ liệu.
 
 ## 02. 097fbf54.png
 
