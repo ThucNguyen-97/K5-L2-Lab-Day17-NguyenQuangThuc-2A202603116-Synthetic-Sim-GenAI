@@ -14,8 +14,8 @@
     button { cursor: pointer; background: #2563eb; border-color: #2563eb; }
     button.secondary { background: #374151; border-color: #4b5563; }
     main { max-width: 1500px; margin: 18px auto; padding: 0 18px 40px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; position: sticky; top: 92px; z-index: 3; background: #111827; padding: 10px 0 12px; }
-    figure { margin: 0; background: #1f2937; border-radius: 8px; padding: 10px; max-height: 42vh; overflow: auto; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    figure { margin: 0; background: #1f2937; border-radius: 8px; padding: 10px; }
     figcaption { margin-bottom: 8px; font-weight: 600; }
     img { display: block; width: 100%; max-height: 36vh; object-fit: contain; background: #000; }
     .form { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -33,6 +33,8 @@
     .review-block th:first-child { width: 180px; }
     .review-block .image-value { color: #bfdbfe; font-weight: 700; }
     .review-block .row-title { width: 180px; }
+    .table-images { display: flex; gap: 8px; align-items: flex-start; }
+    .table-image { width: 150px; max-height: 90px; object-fit: contain; border: 1px solid #4b5563; }
     label { display: grid; gap: 5px; font-weight: 600; }
     textarea { min-height: 100px; resize: vertical; }
     .wide { grid-column: 1 / -1; }
@@ -44,14 +46,9 @@
   <header>
     <h1>CARLA Review — 30 ảnh đối chiếu S-01</h1>
     <div class="bar">
-      <button id="prev">← Ảnh trước</button>
-      <button id="next">Ảnh tiếp →</button>
-      <select id="picker" aria-label="Chọn ảnh"></select>
-      <span id="counter"></span>
       <button class="secondary" id="scenarioBtn">Xem kịch bản S-01</button>
       <button id="save">Lưu tiến độ review</button>
       <span id="saveStatus" class="hint" aria-live="polite"></span>
-      <button class="secondary" id="clear">Xóa ghi chú ảnh này</button>
       <button class="secondary" id="export">Xuất ghi chú JSON</button>
     </div>
   </header>
@@ -75,10 +72,6 @@
       </table>
       <p class="hint">Khi review, ghi rõ ảnh đạt/chưa đạt từng điểm: vị trí bus, hành động và mức che khuất của person, car, mưa/ánh sáng và mật độ giao thông.</p>
     </section>
-    <section class="grid">
-      <figure><figcaption>Ảnh gốc</figcaption><img id="original" alt="Ảnh CARLA gốc"></figure>
-      <figure><figcaption>Overlay nhãn</figcaption><img id="overlay" alt="Overlay nhãn CARLA"></figure>
-    </section>
     <section class="table-wrap">
       <div id="reviewBlocks"></div>
     </section>
@@ -92,25 +85,19 @@
     ];
     const key = 'day17-carla-review-v1';
     const state = JSON.parse(localStorage.getItem(key) || '{}');
-    let index = 0;
     const $ = id => document.getElementById(id);
     const rowTypes = ['Đối chiếu S-01', 'Nhận xét nhãn', 'Cần cải thiện kịch bản'];
     const categories = ['weather', 'bus', 'person', 'other'];
     const categoryLabels = { weather: 'Thời tiết', bus: 'Xe buýt', person: 'Người đi bộ', other: 'Xe khác' };
     const statusOptions = [['dat','Đạt phần lớn S-01'],['mot_phan','Đạt một phần'],['chua_dat','Chưa đạt S-01'],['hard_case','Hard case / visibility thấp']];
-    images.forEach((name, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${String(i + 1).padStart(2, '0')} — ${name}`; $('picker').appendChild(o); });
     function ensureItem(name) { if (!state[name]) state[name] = { status: 'dat', cells: {} }; if (!state[name].cells) state[name].cells = {}; rowTypes.forEach(row => { if (!state[name].cells[row]) state[name].cells[row] = {}; categories.forEach(cat => { if (state[name].cells[row][cat] === undefined) state[name].cells[row][cat] = ''; }); }); return state[name]; }
-    function renderTable() { const container = $('reviewBlocks'); container.innerHTML = ''; images.forEach((name, i) => { const item = ensureItem(name); const table = document.createElement('table'); table.className = 'review-block'; const top = document.createElement('tr'); top.innerHTML = `<th>Tên ảnh</th><td class="image-value" colspan="2">${name}</td><th>Đánh giá nhanh</th>`; const quickCell = document.createElement('td'); const select = document.createElement('select'); statusOptions.forEach(([value,label]) => { const opt = document.createElement('option'); opt.value = value; opt.textContent = label; select.appendChild(opt); }); select.value = item.status; select.onchange = () => { item.status = select.value; persist(); }; quickCell.appendChild(select); top.appendChild(quickCell); table.appendChild(top); const headings = document.createElement('tr'); headings.innerHTML = '<th></th><th>Thời tiết</th><th>Xe buýt</th><th>Người đi bộ</th><th>Xe khác</th>'; table.appendChild(headings); rowTypes.forEach(row => { const tr = document.createElement('tr'); const title = document.createElement('th'); title.className = 'row-title'; title.textContent = row; tr.appendChild(title); categories.forEach(cat => { const td = document.createElement('td'); const area = document.createElement('textarea'); area.value = item.cells[row][cat]; area.placeholder = `Nhập ${categoryLabels[cat].toLowerCase()}...`; area.oninput = () => { item.cells[row][cat] = area.value; persist(); }; td.appendChild(area); tr.appendChild(td); }); table.appendChild(tr); }); container.appendChild(table); }); }
+    function renderTable() { const container = $('reviewBlocks'); container.innerHTML = ''; images.forEach(name => { const item = ensureItem(name); const table = document.createElement('table'); table.className = 'review-block'; const top = document.createElement('tr'); top.innerHTML = `<th>Tên ảnh</th><td class="image-value" colspan="2">${name}<div class="table-images"><img class="table-image" src="images/${name}" alt="Ảnh gốc ${name}"><img class="table-image" src="overlays/${name}" alt="Overlay ${name}"></div></td><th>Đánh giá nhanh</th>`; const quickCell = document.createElement('td'); const select = document.createElement('select'); statusOptions.forEach(([value,label]) => { const opt = document.createElement('option'); opt.value = value; opt.textContent = label; select.appendChild(opt); }); select.value = item.status; select.onchange = () => { item.status = select.value; persist(); }; quickCell.appendChild(select); top.appendChild(quickCell); table.appendChild(top); const headings = document.createElement('tr'); headings.innerHTML = '<th></th><th>Thời tiết</th><th>Xe buýt</th><th>Người đi bộ</th><th>Xe khác</th>'; table.appendChild(headings); rowTypes.forEach(row => { const tr = document.createElement('tr'); const title = document.createElement('th'); title.className = 'row-title'; title.textContent = row; tr.appendChild(title); categories.forEach(cat => { const td = document.createElement('td'); const area = document.createElement('textarea'); area.value = item.cells[row][cat]; area.placeholder = `Nhập ${categoryLabels[cat].toLowerCase()}...`; area.oninput = () => { item.cells[row][cat] = area.value; persist(); }; td.appendChild(area); tr.appendChild(td); }); table.appendChild(tr); }); container.appendChild(table); }); }
     function persist(showMessage = false) { localStorage.setItem(key, JSON.stringify(state)); if (showMessage) { $('saveStatus').textContent = `Đã lưu ${new Date().toLocaleTimeString('vi-VN')}`; setTimeout(() => $('saveStatus').textContent = '', 2500); } }
     function save(showMessage = false) { persist(showMessage); }
-    function load() { ensureItem(images[index]); $('picker').value = index; $('counter').textContent = `${index + 1} / ${images.length} — ${images[index]}`; $('original').src = `images/${images[index]}`; $('overlay').src = `overlays/${images[index]}`; }
-    function move(step) { save(); index = (index + step + images.length) % images.length; load(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    $('prev').onclick = () => move(-1); $('next').onclick = () => move(1); $('picker').onchange = e => { save(); index = Number(e.target.value); load(); };
     $('scenarioBtn').onclick = () => { $('scenarioPanel').hidden = !$('scenarioPanel').hidden; };
     $('save').onclick = () => save(true);
-    $('clear').onclick = () => { delete state[images[index]]; persist(); renderTable(); load(); };
     $('export').onclick = () => { save(); const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'carla_review_notes.json'; a.click(); URL.revokeObjectURL(a.href); };
-    renderTable(); load();
+    renderTable();
   </script>
 </body>
 </html>
